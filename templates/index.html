@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Bug Fixer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI Bug Fixer</h1>
+
+        <select id="language">
+            <option>Python</option>
+            <option>Java</option>
+            <option>JavaScript</option>
+            <option>C++</option>
+        </select>
+
+        <textarea id="code" placeholder="Paste your code here..."></textarea>
+
+        <button onclick="analyzeCode()">Analyze Code</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function analyzeCode() {
+            const code = document.getElementById("code").value;
+            const language = document.getElementById("language").value;
+
+            const formData = new FormData();
+            formData.append("code", code);
+            formData.append("language", language);
+
+            const response = await fetch("/analyze", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerText = data.result;
+        }
+    </script>
+
+</body>
+</html>
